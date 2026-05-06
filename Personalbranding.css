@@ -1,0 +1,166 @@
+/* BODY */
+body {
+    background: #f4f6fb;
+    color: #333;
+}
+
+/* CONTAINER GRID */
+.container {
+    display: grid;
+    grid-template-areas: 
+        "header"
+        "navbar"
+        "content"
+        "footer";
+    min-height: 100vh;
+}
+
+/* HEADER */
+.header {
+    grid-area: header;
+    background: linear-gradient(135deg, #837edb, #534cda);
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.header h1 {
+    font-size: 2.2rem;
+}
+
+.header p {
+    margin-top: 10px;
+    opacity: 0.9;
+}
+
+/* NAVBAR */
+.navbar {
+    grid-area: navbar;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    background: white;
+    padding: 15px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    position: relative;
+}
+
+/* HOVER EFFECT */
+.navbar a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    background: #6c63ff;
+    left: 0;
+    bottom: -5px;
+    transition: 0.3s;
+}
+
+.navbar a:hover::after {
+    width: 100%;
+}
+
+/* CONTENT */
+.content {
+    grid-area: content;
+    padding: 30px;
+    display: grid;
+    gap: 20px;
+}
+
+/* CARD */
+.content section {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.content section:hover {
+    transform: translateY(-5px);
+}
+
+/* TITLE */
+.content h2 {
+    margin-bottom: 10px;
+    color: #6c63ff;
+}
+
+/* LIST */
+.portofolio li {
+    background: #eef0ff;
+    margin-bottom: 10px;
+    padding: 12px;
+    border-radius: 10px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.portofolio li a {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    text-decoration: none;
+}
+
+.portofolio li:hover {
+    background: #6c63ff;
+    transform: translateX(5px);
+}
+
+.portofolio li:hover a {
+    color: white;
+}
+
+/* FOOTER */
+.footer {
+    grid-area: footer;
+    text-align: center;
+    padding: 15px;
+    background: #6c63ff;
+    color: white;
+}
+
+/* TABLET */
+@media (min-width: 768px) {
+    .content {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about {
+        grid-column: span 2;
+        border-radius: 5px;
+    }
+}
+
+/* LAPTOP */
+@media (min-width: 1024px) {
+    .content {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .about {
+        grid-column: span 3;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 500px) {
+    .navbar {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .header h1 {
+        font-size: 1.6rem;
+    }
+}
+
